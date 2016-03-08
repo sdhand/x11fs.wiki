@@ -69,4 +69,6 @@ Finally, tie this all together in a .xinitrc
     bash -c "cat $X11FS/event | focuser"
     fusermount -u $X11FS
 
-When you run startx, you should be able to use super+Enter to start a terminal, super+{h,j,k,l} to move windows around and super+q to close a window. Windows will automatically focus when you mouse over them
+When you run startx, you should be able to use super+Enter to start a terminal, super+{h,j,k,l} to move windows around and super+q to close a window. Windows will automatically focus when you mouse over them.
+
+The next step would be to add bindings to resize windows. I leave this as an exersize to the reader.
