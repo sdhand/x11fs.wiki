@@ -1,0 +1,2 @@
+This is a brief tutorial on how to setup use x11fs to create your own standalone window manager.
+sxhkd will be used as the keybinding daemon and the scripts used are based off Luiz de Milon's [wm](https://github.com/kori/wm) for wmutils.
