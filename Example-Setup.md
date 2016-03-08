@@ -50,3 +50,5 @@ Finally, tie this all together in a .xinitrc
     x11fs $X11FS
     cat $X11FS/event | focuser
     fusermount -u $X11FS
+
+When you run startx, you should be able to use super+Enter to start a terminal, super+{h,j,k,l} to move windows around and super+q to close a window. 
