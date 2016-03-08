@@ -17,17 +17,34 @@ Next create an sxhkd configuration file, by default this should live in .config/
         urxvt
 
     #Close a window
-    super + q
-        rmdir $X11fS/$(<$X11fS/focused)
+    super + q 
+        WID=$(cat $X11FS/focused); \
+        rmdir $X11FS/$WID
 
     #Move a window
-    super + {h,j,k,l}
-        echo $(($(<$X11FS/$(<$X11fS/focused)/{x,y,y,x}){+6,-6,+6,-6})) > $X11FS/$(<$X11fS/focused)/{x,y,y,x}
+    super + h 
+        WID=$(cat $X11FS/focused); \
+        POS=$(cat $X11FS/$WID/geometry/x) ; \ 
+        echo $(($POS-6)) > $X11FS/$WID/geometry/x
 
-    #Exit the wm (this will just kill the focuser script)
+    super + j 
+        WID=$(cat $X11FS/focused); \
+        POS=$(cat $X11FS/$WID/geometry/y) ; \ 
+        echo $(($POS+6)) > $X11FS/$WID/geometry/y
+
+    super + k 
+        WID=$(cat $X11FS/focused); \
+        POS=$(cat $X11FS/$WID/geometry/y) ; \ 
+        echo $(($POS-6)) > $X11FS/$WID/geometry/y
+
+    super + l 
+        WID=$(cat $X11FS/focused); \
+        POS=$(cat $X11FS/$WID/geometry/x) ; \ 
+        echo $(($POS+6)) > $X11FS/$WID/geometry/x
+
+    #exit
     super + Escape
-        killall focuser
-   
+        pkill -f "bash -c cat $X11FS/event | focuser"
 
 You then want to copy paste this script to somewhere on your path, and call it focuser
 
@@ -48,7 +65,8 @@ Finally, tie this all together in a .xinitrc
 
     export X11FS=<your mointpoint here>
     x11fs $X11FS
-    cat $X11FS/event | focuser
+    sxhkd &
+    bash -c "cat $X11FS/event | focuser"
     fusermount -u $X11FS
 
-When you run startx, you should be able to use super+Enter to start a terminal, super+{h,j,k,l} to move windows around and super+q to close a window. 
+When you run startx, you should be able to use super+Enter to start a terminal, super+{h,j,k,l} to move windows around and super+q to close a window. Windows will automatically focus when you mouse over them
