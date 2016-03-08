@@ -2,7 +2,7 @@
 After you have installed x11fs, just run it as so: `x11fs <mountpoint>`. This will mount the virtual filesystem at `<mountpoint>`, the file heirarchy of which looks something like this:
 
 `/0xXXXXXXXX - A directory representing a window. The directory name is the window ID.`
-    `/0xXXXXXXXX/border - A directory containing files relating to the windows border.`
+ `   /0xXXXXXXXX/border - A directory containing files relating to the windows border.`
         `/0xXXXXXXXX/border/color - A write only file representing the windows border color.`
         `/0xXXXXXXXX/border/width - A read-write file representing the windows border width.`
     `/0xXXXXXXXX/geometry - A directory containing files relating to the windows geometry.`
