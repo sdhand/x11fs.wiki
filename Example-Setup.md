@@ -3,7 +3,7 @@ sxhkd will be used as the keybinding daemon.
 
 This tutorial assumes you start X using startx with a .xinitrc file. Although you could probably carry this over fairly simply to a script for a display manager I don't know exactly how to do that. Please edit this page if you do.
 
-First off, install x11fs like so:
+First off, install x11fs like so:  
 `git clone https://github.com/sdhand/x11fs`  
 `make`  
 `sudo make install`
